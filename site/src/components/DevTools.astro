@@ -1,18 +1,27 @@
 ---
-// Dev-only UI theming tools. BaseLayout renders this ONLY under
-// import.meta.env.DEV, so it never reaches the production/client build.
-// The panel injects its own DOM; there is no visible server markup here.
+// Dev tools: the theme switcher (bottom-right) and the list reorder panel
+// (bottom-left). BaseLayout renders this under `npm run dev`, and in a built
+// site only when SHIP_DEV_TOOLS is on (astro.config.mjs). Both panels inject
+// their own DOM; there is no visible server markup here.
 ---
 
 <script>
   import { initThemeTools } from '../dev/theme-tools.js';
   import { themePresets } from '../dev/theme-presets.js';
+  import { initReorderTools } from '../dev/reorder-tools.js';
+  import { reorderConfig } from '../dev/reorder.config.js';
 
-  // Load the web fonts (dev-only) so the font switcher can preview them.
-  const families = [...themePresets.fonts.display, ...themePresets.fonts.body]
-    .filter((f) => f.web)
-    .map((f) => f.web);
-  if (families.length) {
+  // Web fonts come from Google Fonts, a third party, so they are offered only
+  // under `npm run dev`. A built site lists the fonts already on the visitor's
+  // device and makes no request to anyone else.
+  const usable = (f) => import.meta.env.DEV || !f.web;
+  const fonts = {
+    display: themePresets.fonts.display.filter(usable),
+    body: themePresets.fonts.body.filter(usable),
+  };
+
+  if (import.meta.env.DEV) {
+    const families = [...fonts.display, ...fonts.body].filter((f) => f.web).map((f) => f.web);
     const link = document.createElement('link');
     link.rel = 'stylesheet';
     link.href =
@@ -22,5 +31,6 @@
     document.head.appendChild(link);
   }
 
-  initThemeTools(themePresets);
+  initThemeTools({ ...themePresets, fonts });
+  initReorderTools(reorderConfig);
 </script>

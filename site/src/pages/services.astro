@@ -25,7 +25,7 @@ const SHOW_PRICES = false;
     <ul class="svc-grid" role="list">
       {
         services.map((s) => (
-          <li>
+          <li data-reorder-id={s.id}>
             <article class="svc-card">
               <span class="svc-card__rule" aria-hidden="true" />
               <h2 class="svc-card__title">{s.title}</h2>

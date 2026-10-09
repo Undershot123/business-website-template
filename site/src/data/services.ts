@@ -1,4 +1,6 @@
 import type { Service } from '../types';
+import { serviceOrder } from '../config/service-order.js';
+import { sortByOrder } from '../utils/sort-by-order.js';
 
 // Structured service + pricing data. This is the ONLY place service content
 // lives: components render from it generically. Adding or editing a service is
@@ -13,7 +15,7 @@ import type { Service } from '../types';
 // default (see PricingTier's `showPrice` prop), so revealing prices is a
 // one-flag change.
 
-export const services: Service[] = [
+const allServices: Service[] = [
   {
     id: 'bookkeeping',
     title: 'Bookkeeping',
@@ -166,6 +168,9 @@ export const services: Service[] = [
     ],
   },
 ];
+
+/** Services in display order: the saved order first, the rest as written above. */
+export const services: Service[] = sortByOrder(allServices, serviceOrder, (s: Service) => s.id);
 
 /** Convenience lookup for the Services nav dropdown and deep-links. */
 export const serviceLinks = services.map((s) => ({

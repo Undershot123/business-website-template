@@ -97,4 +97,4 @@ The blueprint runs as it is, but everything a visitor reads is made up:
 
 ## Current version
 
-`site/package.json` → **1.0.0**.
+`site/package.json` → **1.1.0**.

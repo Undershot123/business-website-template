@@ -4,11 +4,12 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../config/site';
 
-// Dev-only theming tools, imported dynamically so the whole thing (and its
-// web-font loading) is tree-shaken out of the production build.
-const DevTools = import.meta.env.DEV
-  ? (await import('../components/DevTools.astro')).default
-  : null;
+// Dev tools, imported dynamically so the whole thing is left out of a build
+// that doesn't ship them (see SHIP_DEV_TOOLS in astro.config.mjs).
+const DevTools =
+  import.meta.env.DEV || __SHIP_DEV_TOOLS__
+    ? (await import('../components/DevTools.astro')).default
+    : null;
 
 interface Props {
   /** Page-specific <title>; the site name is appended automatically. */
@@ -66,7 +67,7 @@ const ogImageURL =
       <slot />
     </main>
     <Footer />
-    {/* Dev-only theming tools — excluded from the production build. */}
+    {/* Dev tools — in the build only when SHIP_DEV_TOOLS is on. */}
     {DevTools && <DevTools />}
   </body>
 </html>
