@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────
-# Small-business site blueprint — repo root .gitignore
+# Business website template — repo root .gitignore
 # Repo root is the project parent; the Astro app lives in site/.
 # Build-artifact patterns are unanchored so they also match under site/.
 # ─────────────────────────────────────────────────────────────

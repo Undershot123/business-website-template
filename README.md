@@ -1,8 +1,8 @@
-# Small-business site blueprint
+# Business website template
 
 A small-business marketing site built with Astro: home, services, about and
 contact pages, a 404, and four legal policies opened from the footer. It is a
-blueprint. Every name, number, address, price and paragraph in it is made up,
+template. Every name, number, address, price and paragraph in it is made up,
 and it ships no photographs or logo.
 
 ## What it shows

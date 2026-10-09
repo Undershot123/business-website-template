@@ -4,7 +4,7 @@ import type { NavItem } from '../types';
 // a name, phone number, email, region, or nav label — it reads from here.
 // Changing the phone number is a one-line edit in this file.
 //
-// Every value below is made up: this is a blueprint, not a real firm's site.
+// Every value below is made up: this is a template, not a real firm's site.
 // To use it for a real business, replace the values in this file and in
 // src/data/.
 
@@ -91,7 +91,7 @@ export const site = {
       'Bookkeeping, tax, payroll, and planning for small businesses across Region One, Region Two, and Region Three. Clear numbers. Confident decisions.',
     /**
      * Static social-card image in /public (absolute URL built at render time),
-     * or null when there is none. The blueprint ships without one: add a
+     * or null when there is none. the template ships without one: add a
      * 1200×630 image to /public and set its path here.
      */
     ogImagePath: null as string | null,

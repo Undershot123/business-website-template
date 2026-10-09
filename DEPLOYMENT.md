@@ -1,4 +1,4 @@
-# Deployment guide — small-business site blueprint
+# Deployment guide — business website template
 
 Everything needed to build and host this site. Written for whoever is setting up
 hosting.
@@ -86,7 +86,7 @@ nothing to configure and no data leaves the visitor's browser.
 
 ## Sample content to replace before a real launch
 
-The blueprint runs as it is, but everything a visitor reads is made up:
+The template runs as it is, but everything a visitor reads is made up:
 
 - The firm, founder, contact details, regions, services and prices live in
   `site/src/config/site.ts` and `site/src/data/`.

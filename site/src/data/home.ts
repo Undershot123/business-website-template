@@ -1,4 +1,4 @@
-// Home-page "Why us" value points. Sample copy for the blueprint; it follows
+// Home-page "Why us" value points. Sample copy for the template; it follows
 // the positioning in src/data/about.ts so the two pages never disagree.
 
 export const home = {

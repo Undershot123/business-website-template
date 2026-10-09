@@ -1,6 +1,6 @@
 // About-page content. Copy lives here — not inlined in the template — so a
 // change of wording never touches markup. Everything below is sample text for
-// the blueprint: the firm, the founder, the figures and the credentials are
+// the template: the firm, the founder, the figures and the credentials are
 // made up.
 
 export const about = {

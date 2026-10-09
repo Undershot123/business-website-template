@@ -5,7 +5,7 @@ import { site } from '../config/site';
 // standard shared with about.ts. Business facts (name, email, phone) are read
 // from site.ts so they never drift.
 //
-// Sample text for the blueprint: plain-language policies written around how
+// Sample text for the template: plain-language policies written around how
 // this site handles data (no cookies, no analytics, a mailto form). It is NOT
 // attorney-reviewed. A real business has its own policies reviewed before
 // launch, and revisits the Privacy Policy's form-delivery section if the

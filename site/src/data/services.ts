@@ -6,7 +6,7 @@ import { sortByOrder } from '../utils/sort-by-order.js';
 // lives: components render from it generically. Adding or editing a service is
 // a data edit here — no template change.
 //
-// Everything below is sample data for the blueprint: the services, tier names
+// Everything below is sample data for the template: the services, tier names
 // and prices are made up, in round numbers. Between them they exercise every
 // shape the components handle: one group or several, group labels, group
 // notes, tiers with and without a price, a unit or a scope line.
