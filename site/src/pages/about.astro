@@ -8,7 +8,7 @@ const { founder } = site;
 
 <BaseLayout
   title="About"
-  description={`${site.name} — a bookkeeping and tax practice. Meet founder ${founder.name} and how an engagement works.`}
+  description={`About ${site.name}: meet founder ${founder.name} and see how working together goes.`}
 >
   <section class="section about">
     <div class="about__wrap">
@@ -21,7 +21,7 @@ const { founder } = site;
           {about.intro.map((p) => <p>{p}</p>)}
         </div>
 
-        <ol class="steps" aria-label="How an engagement works">
+        <ol class="steps" aria-label="How working together goes">
           {
             about.steps.map((step, i) => (
               <li class="step">

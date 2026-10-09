@@ -6,164 +6,105 @@ import { sortByOrder } from '../utils/sort-by-order.js';
 // lives: components render from it generically. Adding or editing a service is
 // a data edit here — no template change.
 //
-// Everything below is sample data for the template: the services, tier names
-// and prices are made up, in round numbers. Between them they exercise every
-// shape the components handle: one group or several, group labels, group
-// notes, tiers with and without a price, a unit or a scope line.
+// Everything below is placeholder data: the services, tiers and prices stand
+// for nothing real. Between them they exercise every shape the components
+// handle: one group or several, group labels, group notes, and tiers with and
+// without a price, a unit or a scope line.
 //
 // Prices are stored even though the Services page renders scope-only by
 // default (see PricingTier's `showPrice` prop), so revealing prices is a
 // one-flag change.
 
+const BLURB = 'Placeholder description of this service, in one or two sentences.';
+const SCOPE = 'Placeholder: what this tier includes';
+
 const allServices: Service[] = [
   {
-    id: 'bookkeeping',
-    title: 'Bookkeeping',
-    blurb: 'Monthly bookkeeping that keeps your books accurate, reconciled, and ready for tax time.',
+    id: 'service-one',
+    title: 'Service One',
+    blurb: BLURB,
     groups: [
       {
         tiers: [
-          {
-            name: 'Basic',
-            price: '$100',
-            unit: 'mo',
-            scope: 'Sample tier — reconciliation and two monthly statements',
-          },
-          {
-            name: 'Standard',
-            price: '$200',
-            unit: 'mo',
-            scope: 'Sample tier — adds receivables, payables, and a monthly review call',
-          },
-          {
-            name: 'Premium',
-            price: 'from $300',
-            unit: 'mo',
-            scope: 'Sample tier — management reporting and priority turnaround',
-          },
-          {
-            name: 'Catch-Up',
-            scope: 'Behind on your books? Catch-up work is quoted separately — ask us.',
-          },
+          { name: 'Tier A', price: '$100', unit: 'mo', scope: SCOPE },
+          { name: 'Tier B', price: '$200', unit: 'mo', scope: SCOPE },
+          { name: 'Tier C', price: 'from $300', unit: 'mo', scope: SCOPE },
+          { name: 'Tier D', scope: 'Placeholder: a tier with no listed price, quoted on request' },
         ],
       },
     ],
   },
   {
-    id: 'tax',
-    title: 'Tax Preparation',
-    blurb: 'Individual and business returns, prepared and filed on time.',
+    id: 'service-two',
+    title: 'Service Two',
+    blurb: BLURB,
     groups: [
       {
-        label: 'Individual',
+        label: 'Group One',
         tiers: [
-          { name: 'Simple Return', price: 'from $100', scope: 'Sample tier — one income source' },
-          { name: 'Detailed Return', price: 'from $200' },
+          { name: 'Tier A', price: 'from $100', scope: SCOPE },
+          { name: 'Tier B', price: 'from $200' },
         ],
       },
       {
-        label: 'Business',
+        label: 'Group Two',
         tiers: [
-          { name: 'Small Business Return', price: 'from $400' },
-          { name: 'Corporate Return', price: 'from $600' },
+          { name: 'Tier C', price: 'from $400' },
+          { name: 'Tier D', price: 'from $600' },
         ],
       },
     ],
   },
   {
-    id: 'payroll',
-    title: 'Payroll',
-    blurb: 'Payroll run for you — payments, filings, and a portal for your team.',
+    id: 'service-three',
+    title: 'Service Three',
+    blurb: BLURB,
     groups: [
       {
         tiers: [
-          {
-            name: 'Essentials',
-            price: '$50/mo + $5 per employee',
-            scope: 'Sample tier — payments, filings, employee portal',
-          },
-          {
-            name: 'Full-Service',
-            price: '$100/mo + $10 per employee',
-            scope: 'Sample tier — adds year-end forms and benefits administration',
-          },
-          {
-            name: 'One-Time Setup',
-            price: '$100',
-            scope: 'Waived when bundled with a Standard or Premium bookkeeping plan.',
-          },
+          { name: 'Tier A', price: '$50/mo + $5 per unit', scope: SCOPE },
+          { name: 'Tier B', price: '$100/mo + $10 per unit', scope: SCOPE },
+          { name: 'One-Time Setup', price: '$100', scope: 'Placeholder: a one-off fee and when it is waived' },
         ],
       },
     ],
   },
   {
-    id: 'planning',
-    title: 'Financial Planning',
-    blurb: 'Planning and guidance for owners who want more from their numbers than a tax return.',
+    id: 'service-four',
+    title: 'Service Four',
+    blurb: BLURB,
     groups: [
       {
-        label: 'Monthly Retainers',
-        note: 'Sample note: a line of context that applies to every tier in this group.',
+        label: 'Group One',
+        note: 'Placeholder note: a line of context that applies to every tier in this group.',
         tiers: [
-          {
-            name: 'Planning Lite',
-            price: '$500',
-            unit: 'mo',
-            scope: 'Sample tier — a monthly check-in and a short written summary',
-          },
-          {
-            name: 'Planning Plus',
-            price: '$1,000',
-            unit: 'mo',
-            scope: 'Sample tier — adds forecasting and process review',
-          },
-          {
-            name: 'Hourly',
-            price: '$100',
-            unit: 'hr',
-            scope: 'One-off projects outside a monthly retainer',
-          },
+          { name: 'Tier A', price: '$500', unit: 'mo', scope: SCOPE },
+          { name: 'Tier B', price: '$1,000', unit: 'mo', scope: SCOPE },
+          { name: 'Hourly', price: '$100', unit: 'hr', scope: SCOPE },
         ],
       },
       {
-        label: 'Individuals',
-        tiers: [{ name: 'Planning Session', price: '$200' }],
+        label: 'Group Two',
+        tiers: [{ name: 'Single Session', price: '$200' }],
       },
     ],
   },
   {
-    id: 'packages',
-    title: 'Packages',
-    blurb: 'Prefer one predictable monthly fee? Packages combine services at a bundle rate.',
+    id: 'service-five',
+    title: 'Service Five',
+    blurb: BLURB,
     groups: [
       {
-        label: 'For Businesses',
-        note: 'Sample note: what every package in this group also includes.',
+        label: 'Group One',
+        note: 'Placeholder note: what every tier in this group also includes.',
         tiers: [
-          {
-            name: 'Starter Package',
-            price: '$250',
-            unit: 'mo',
-            scope: 'Sample tier — bookkeeping and payroll for a small team',
-          },
-          {
-            name: 'Growth Package',
-            price: '$500',
-            unit: 'mo',
-            scope: 'Sample tier — bookkeeping, payroll, and Planning Lite',
-          },
+          { name: 'Tier A', price: '$250', unit: 'mo', scope: SCOPE },
+          { name: 'Tier B', price: '$500', unit: 'mo', scope: SCOPE },
         ],
       },
       {
-        label: 'For Individuals',
-        tiers: [
-          {
-            name: 'Individual Package',
-            price: '$300',
-            unit: 'yr',
-            scope: 'Sample tier — one return and one planning session',
-          },
-        ],
+        label: 'Group Two',
+        tiers: [{ name: 'Tier C', price: '$300', unit: 'yr', scope: SCOPE }],
       },
     ],
   },

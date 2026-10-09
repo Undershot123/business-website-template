@@ -4,19 +4,19 @@ import type { NavItem } from '../types';
 // a name, phone number, email, region, or nav label — it reads from here.
 // Changing the phone number is a one-line edit in this file.
 //
-// Every value below is made up: this is a template, not a real firm's site.
+// Every value below is made up: this is a template, not a real business's site.
 // To use it for a real business, replace the values in this file and in
 // src/data/.
 
 export const site = {
-  name: 'Example Bookkeeping Co. LLC',
+  name: 'Example Business Co. LLC',
   /** Shorter form for tight spaces (nav wordmark, page titles). */
-  shortName: 'Example Bookkeeping Co.',
+  shortName: 'Example Business Co.',
   /** Initials shown in the nav wordmark and the favicon. */
   monogram: 'EB',
-  tagline: 'Clear numbers. Confident decisions.',
-  /** Shown in the footer of every page, so no visitor takes the sample firm for a real one. */
-  sampleNotice: 'Sample site: the firm, people, prices and policies shown here are made up.',
+  tagline: 'Your tagline goes here.',
+  /** Shown in the footer of every page, so no visitor takes the sample business for a real one. */
+  sampleNotice: 'Sample Site: All data, entities, and information associated with this site are fictional.',
 
   contact: {
     /** 555-01xx numbers are reserved for fiction and never ring. */
@@ -25,7 +25,7 @@ export const site = {
     phoneHref: '+15550100142',
     email: 'hello@example.com',
 
-    /** Scheduling link for the "Book a Discovery Call" CTA. */
+    /** Scheduling link for the "Book a Call" CTA. */
     bookingUrl: 'https://example.com/book',
 
     /**
@@ -33,7 +33,7 @@ export const site = {
      * delivered client-side. `mailto` opens the visitor's own email app pre-filled
      * to `email` — works with zero backend. To send in-page instead, flip `mode`
      * to `web3forms` and paste the access key; the form then POSTs to Web3Forms
-     * and the message lands in the firm's inbox without leaving the page. No
+     * and the message lands in the business's inbox without leaving the page. No
      * other code changes needed — the handler branches on `mode`.
      */
     form: {
@@ -56,7 +56,7 @@ export const site = {
       platform: 'instagram',
       label: 'Instagram',
       url: 'https://example.com/social',
-      handle: '@examplebookkeeping',
+      handle: '@examplebusiness',
     },
     { platform: 'facebook', label: 'Facebook', url: null, handle: null },
     { platform: 'twitter', label: 'Twitter', url: null, handle: null },
@@ -73,22 +73,17 @@ export const site = {
   },
 
   /**
-   * Software the founder is certified in. Rendered as plain text chips — NOT
-   * the vendors' official certification badges (those are issued per-credential
-   * through each vendor's portal and must be sourced separately).
+   * Certifications or memberships the founder holds. Rendered as plain text
+   * chips — NOT an issuer's official badges (those are issued per-credential
+   * and must be sourced separately).
    */
-  certifications: [
-    'Accounting Platform A',
-    'CRM Platform B',
-    'ERP Platform C',
-    'Bookkeeping Platform D',
-  ] as const,
+  certifications: ['Certification A', 'Certification B', 'Certification C', 'Certification D'] as const,
 
   /** SEO / social-sharing defaults. */
   seo: {
     /** Default meta/OG description when a page doesn't supply its own. */
     defaultDescription:
-      'Bookkeeping, tax, payroll, and planning for small businesses across Region One, Region Two, and Region Three. Clear numbers. Confident decisions.',
+      'Placeholder description of the business, in one or two sentences: what it offers, who it serves, and where.',
     /**
      * Static social-card image in /public (absolute URL built at render time),
      * or null when there is none. the template ships without one: add a

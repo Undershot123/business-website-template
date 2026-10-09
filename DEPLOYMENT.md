@@ -88,7 +88,7 @@ nothing to configure and no data leaves the visitor's browser.
 
 The template runs as it is, but everything a visitor reads is made up:
 
-- The firm, founder, contact details, regions, services and prices live in
+- The business, founder, contact details, regions, services and prices live in
   `site/src/config/site.ts` and `site/src/data/`.
 - The four footer legal policies (Privacy, Terms, Disclaimer, Cookie Notice) are
   sample text and are **not attorney-reviewed**.
@@ -97,4 +97,4 @@ The template runs as it is, but everything a visitor reads is made up:
 
 ## Current version
 
-`site/package.json` → **1.1.1**.
+`site/package.json` → **1.2.0**.

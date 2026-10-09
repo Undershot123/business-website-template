@@ -40,7 +40,7 @@ export const policies: LegalPolicy[] = [
       {
         heading: 'Overview',
         body: [
-          `This Privacy Policy explains how ${site.name} (“we,” “us,” or “the Firm”) handles information collected through this website. We keep data collection to the minimum needed to respond to you, and we do not sell your information.`,
+          `This Privacy Policy explains how ${site.name} (“we,” “us,” or “the Business”) handles information collected through this website. We keep data collection to the minimum needed to respond to you, and we do not sell your information.`,
         ],
       },
       {
@@ -59,7 +59,7 @@ export const policies: LegalPolicy[] = [
       {
         heading: 'How we use your information',
         body: [
-          'We use the information you submit only to respond to your inquiry, provide the information or services you request, and follow up about a potential engagement. We do not sell, rent, or share it for others’ marketing.',
+          'We use the information you submit only to respond to your inquiry, provide the information or services you request, and follow up about working together. We do not sell, rent, or share it for others’ marketing.',
         ],
       },
       {
@@ -132,7 +132,7 @@ export const policies: LegalPolicy[] = [
       {
         heading: 'Governing law',
         body: [
-          'These terms are governed by the laws of the jurisdiction where the firm is registered, without regard to its conflict-of-laws rules.',
+          'These terms are governed by the laws of the jurisdiction where the business is registered, without regard to its conflict-of-laws rules.',
         ],
       },
       {
@@ -151,13 +151,13 @@ export const policies: LegalPolicy[] = [
       {
         heading: 'General information only',
         body: [
-          `The information on this website is provided by ${site.name} for general informational purposes only. It is not, and should not be relied upon as, accounting, tax, financial, legal, or other professional advice for your specific situation.`,
+          `The information on this website is provided by ${site.name} for general informational purposes only. It is not, and should not be relied upon as, professional advice for your specific situation.`,
         ],
       },
       {
         heading: 'No professional relationship',
         body: [
-          'Using this website, submitting the contact form, or otherwise communicating with us does not, by itself, create a client or other professional relationship. Such a relationship is formed only through a signed engagement agreement.',
+          'Using this website, submitting the contact form, or otherwise communicating with us does not, by itself, create a client or other professional relationship. Such a relationship is formed only through a signed agreement.',
         ],
       },
       {
@@ -175,7 +175,7 @@ export const policies: LegalPolicy[] = [
       {
         heading: 'Getting started',
         body: [
-          `To discuss becoming a client, email ${site.contact.email} or call ${site.contact.phone} to begin a formal engagement.`,
+          `To discuss becoming a client, email ${site.contact.email} or call ${site.contact.phone} to get started.`,
         ],
       },
     ],

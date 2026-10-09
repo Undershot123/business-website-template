@@ -1,24 +1,25 @@
-// Home-page "Why us" value points. Sample copy for the template; it follows
-// the positioning in src/data/about.ts so the two pages never disagree.
+// Home-page copy: the hero lead and the "Why us" value points. Placeholder text
+// for the template; each line says what belongs there.
 
 export const home = {
-  whyUsHeading: 'Big-firm rigor, without the big-firm overhead',
+  heroLead: 'A one-sentence summary of what the business does and who it is for.',
+  whyUsHeading: 'A short heading for why customers choose this business',
   whyUs: [
     {
-      title: 'One firm, every number',
-      body: 'Books, tax, payroll, and financial strategy under one dependable point of contact — instead of a separate vendor for each piece.',
+      title: 'First reason',
+      body: 'Placeholder: one or two sentences on a benefit the customer gets.',
     },
     {
-      title: 'Scoped to you, not a package',
-      body: 'Every engagement starts with a conversation, and the scope and price are built around your situation.',
+      title: 'Second reason',
+      body: 'Placeholder: one or two sentences on how the work is tailored to them.',
     },
     {
-      title: 'Experience you can check',
-      body: 'A sample value point: say what the firm has done before and how a client can verify it.',
+      title: 'Third reason',
+      body: 'Placeholder: one or two sentences on experience a customer can check.',
     },
     {
-      title: 'One named contact',
-      body: 'Regular reporting and a direct line to the person doing the work — not a rotating team.',
+      title: 'Fourth reason',
+      body: 'Placeholder: one or two sentences on who they will deal with.',
     },
   ],
 } as const;

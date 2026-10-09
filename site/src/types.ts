@@ -7,8 +7,8 @@ export interface PricingTierData {
   /** Display name of the tier, e.g. "Growth Plan". */
   name: string;
   /**
-   * Price captured verbatim from the source Services & Pricing Menu, e.g.
-   * "$650", "from $275", "$75". Optional: some tiers are quote-only.
+   * Price as display text, e.g. "$100", "from $300". Optional: some tiers
+   * are quote-only.
    * NOTE: whether this renders publicly is controlled by PricingTier's
    * `showPrice` prop — the value lives here regardless so the data stays
    * source-accurate.
@@ -25,7 +25,7 @@ export interface PricingTierData {
   note?: string;
 }
 
-/** A group of related tiers within a service (e.g. Tax → "Individual & 1099"). */
+/** A group of related tiers within a service (e.g. Service Two → "Group One"). */
 export interface TierGroup {
   /** Optional heading for the group; omit for services with a single flat list. */
   label?: string;
@@ -36,9 +36,9 @@ export interface TierGroup {
 
 /** A top-level service offering rendered by ServiceCard and the Services page. */
 export interface Service {
-  /** URL-safe slug, matching the prototype's routing keys, e.g. "accounting". */
+  /** URL-safe slug, used in deep links and dialog ids, e.g. "service-one". */
   id: string;
-  /** Display title, e.g. "Accounting Services". */
+  /** Display title, e.g. "Service One". */
   title: string;
   /** One-sentence summary used on cards and section intros. */
   blurb: string;
