@@ -97,4 +97,4 @@ The template runs as it is, but everything a visitor reads is made up:
 
 ## Current version
 
-`site/package.json` → **1.2.0**.
+`site/package.json` → **1.2.1**.

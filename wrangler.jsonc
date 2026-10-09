@@ -1,5 +1,5 @@
 {
-  "name": "advisory-site-blueprint",
+  "name": "business-website-template",
   "compatibility_date": "2026-10-01",
   // Assets-only Worker: no `main`, so every request is served straight from site/dist.
   "assets": {
