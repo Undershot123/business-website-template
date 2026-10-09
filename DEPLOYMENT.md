@@ -1,4 +1,4 @@
-# Deployment guide — advisory site blueprint
+# Deployment guide — small-business site blueprint
 
 Everything needed to build and host this site. Written for whoever is setting up
 hosting.

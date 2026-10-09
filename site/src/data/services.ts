@@ -97,8 +97,8 @@ const allServices: Service[] = [
     ],
   },
   {
-    id: 'advisory',
-    title: 'Advisory',
+    id: 'planning',
+    title: 'Financial Planning',
     blurb: 'Planning and guidance for owners who want more from their numbers than a tax return.',
     groups: [
       {
@@ -106,13 +106,13 @@ const allServices: Service[] = [
         note: 'Sample note: a line of context that applies to every tier in this group.',
         tiers: [
           {
-            name: 'Advisory Lite',
+            name: 'Planning Lite',
             price: '$500',
             unit: 'mo',
             scope: 'Sample tier — a monthly check-in and a short written summary',
           },
           {
-            name: 'Advisory Plus',
+            name: 'Planning Plus',
             price: '$1,000',
             unit: 'mo',
             scope: 'Sample tier — adds forecasting and process review',
@@ -150,7 +150,7 @@ const allServices: Service[] = [
             name: 'Growth Package',
             price: '$500',
             unit: 'mo',
-            scope: 'Sample tier — bookkeeping, payroll, and Advisory Lite',
+            scope: 'Sample tier — bookkeeping, payroll, and Planning Lite',
           },
         ],
       },

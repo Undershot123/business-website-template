@@ -9,7 +9,7 @@ export const about = {
 
   /** Opening paragraphs about the firm. */
   intro: [
-    'Example Advisory Group LLC is an accounting and advisory practice serving Region One, Region Two, and Region Three. The firm gives individuals, independent professionals, and small businesses one dependable point of contact for their books, taxes, payroll, and financial strategy — instead of a separate vendor for each piece.',
+    'Example Bookkeeping Co. LLC is a bookkeeping and tax practice serving Region One, Region Two, and Region Three. The firm gives individuals, independent professionals, and small businesses one dependable point of contact for their books, taxes, payroll, and financial strategy — instead of a separate vendor for each piece.',
     'Every engagement starts the same way: a conversation about where the business stands today and where it should go next. The numbers follow from there.',
   ],
 

@@ -9,11 +9,11 @@ import type { NavItem } from '../types';
 // src/data/.
 
 export const site = {
-  name: 'Example Advisory Group LLC',
+  name: 'Example Bookkeeping Co. LLC',
   /** Shorter form for tight spaces (nav wordmark, page titles). */
-  shortName: 'Example Advisory Group',
+  shortName: 'Example Bookkeeping Co.',
   /** Initials shown in the nav wordmark and the favicon. */
-  monogram: 'EA',
+  monogram: 'EB',
   tagline: 'Clear numbers. Confident decisions.',
   /** Shown in the footer of every page, so no visitor takes the sample firm for a real one. */
   sampleNotice: 'Sample site: the firm, people, prices and policies shown here are made up.',
@@ -56,7 +56,7 @@ export const site = {
       platform: 'instagram',
       label: 'Instagram',
       url: 'https://example.com/social',
-      handle: '@exampleadvisory',
+      handle: '@examplebookkeeping',
     },
     { platform: 'facebook', label: 'Facebook', url: null, handle: null },
     { platform: 'twitter', label: 'Twitter', url: null, handle: null },
@@ -88,7 +88,7 @@ export const site = {
   seo: {
     /** Default meta/OG description when a page doesn't supply its own. */
     defaultDescription:
-      'Bookkeeping, tax, payroll, and advisory for small businesses across Region One, Region Two, and Region Three. Clear numbers. Confident decisions.',
+      'Bookkeeping, tax, payroll, and planning for small businesses across Region One, Region Two, and Region Three. Clear numbers. Confident decisions.',
     /**
      * Static social-card image in /public (absolute URL built at render time),
      * or null when there is none. The blueprint ships without one: add a

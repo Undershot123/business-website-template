@@ -1,4 +1,4 @@
-# Advisory site blueprint
+# Small-business site blueprint
 
 A small-business marketing site built with Astro: home, services, about and
 contact pages, a 404, and four legal policies opened from the footer. It is a

@@ -157,7 +157,7 @@ export const policies: LegalPolicy[] = [
       {
         heading: 'No professional relationship',
         body: [
-          'Using this website, submitting the contact form, or otherwise communicating with us does not, by itself, create a client, advisory, or other professional relationship. Such a relationship is formed only through a signed engagement agreement.',
+          'Using this website, submitting the contact form, or otherwise communicating with us does not, by itself, create a client or other professional relationship. Such a relationship is formed only through a signed engagement agreement.',
         ],
       },
       {
