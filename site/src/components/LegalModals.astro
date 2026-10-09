@@ -1,0 +1,176 @@
+---
+import { policies, legalEffectiveDate } from '../data/legal';
+
+// Footer legal policies. Renders the trigger links plus one <dialog> per policy;
+// content is data-driven from legal.ts and lives in the DOM (crawlable) even
+// though it only opens on click. Behavior is in ../scripts/legal-modals.ts.
+---
+
+<nav class="legal-links" aria-label="Legal">
+  {
+    policies.map((p) => (
+      <button type="button" class="legal-links__link" data-legal-open={p.slug}>
+        {p.label}
+      </button>
+    ))
+  }
+</nav>
+
+{
+  policies.map((p) => (
+    <dialog id={`legal-${p.slug}`} class="legal-dialog" aria-labelledby={`legal-${p.slug}-title`}>
+      <div class="legal-dialog__card">
+        <header class="legal-dialog__head">
+          <h2 id={`legal-${p.slug}-title`} class="legal-dialog__title">
+            {p.title}
+          </h2>
+          <button type="button" class="legal-dialog__close" data-legal-close aria-label="Close">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </header>
+
+        <div class="legal-dialog__body">
+          {p.sections.map((s) => (
+            <section class="legal-dialog__section">
+              <h3>{s.heading}</h3>
+              {s.body.map((t) => (
+                <p>{t}</p>
+              ))}
+            </section>
+          ))}
+
+          <p class="legal-dialog__meta">
+            Effective {legalEffectiveDate}. This is general information, not legal, tax, or
+            financial advice. Consult a qualified professional about your specific situation.
+          </p>
+        </div>
+      </div>
+    </dialog>
+  ))
+}
+
+<script>
+  import '../scripts/legal-modals.ts';
+</script>
+
+<style>
+  /* ---- Trigger links (sit in the footer legal bar) ---- */
+  .legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+  }
+  .legal-links__link {
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--chrome-ink-muted);
+    font-size: 0.85rem;
+    text-underline-offset: 0.16em;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .legal-links__link:hover {
+    color: var(--chrome-ink);
+    text-decoration: underline;
+  }
+
+  /* ---- Dialog ---- */
+  .legal-dialog {
+    /* The global `* { margin: 0 }` reset strips the UA `margin: auto` that
+       centers a modal <dialog>; restore it so the card sits centered. */
+    margin: auto;
+    max-width: min(42rem, calc(100vw - var(--space-4)));
+    width: 100%;
+    max-height: min(85vh, 48rem);
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface-raised);
+    color: var(--ink);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+  .legal-dialog::backdrop {
+    background: rgba(26, 24, 26, 0.55);
+    backdrop-filter: blur(2px);
+  }
+  .legal-dialog[open] {
+    animation: legal-rise var(--dur-mid) var(--ease-out) both;
+  }
+  @keyframes legal-rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .legal-dialog__card {
+    display: flex;
+    flex-direction: column;
+    max-height: inherit;
+  }
+  .legal-dialog__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-4) var(--space-3);
+    border-bottom: 1px solid var(--rule);
+  }
+  .legal-dialog__title {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+  }
+  .legal-dialog__close {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: calc(var(--space-1) * -1) calc(var(--space-1) * -1) 0 0;
+    background: none;
+    border: 0;
+    border-radius: var(--radius);
+    color: var(--ink-muted);
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
+  }
+  .legal-dialog__close:hover {
+    color: var(--ink);
+    background: var(--surface);
+  }
+
+  /* Scrolls independently of the pinned header. */
+  .legal-dialog__body {
+    overflow-y: auto;
+    padding: var(--space-4);
+  }
+  .legal-dialog__section + .legal-dialog__section {
+    margin-top: var(--space-4);
+  }
+  .legal-dialog__section h3 {
+    margin-bottom: var(--space-2);
+  }
+  .legal-dialog__section p {
+    color: var(--ink-muted);
+    max-width: none;
+  }
+  .legal-dialog__section p + p {
+    margin-top: var(--space-3);
+  }
+  .legal-dialog__meta {
+    margin-top: var(--space-5);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--rule);
+    color: var(--ink-muted);
+    font-size: 0.82rem;
+    font-style: italic;
+    max-width: none;
+  }
+</style>

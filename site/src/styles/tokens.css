@@ -1,0 +1,72 @@
+/*
+ * Design tokens — defined once, consumed everywhere.
+ *   Navy #1F2A44 · Cream #F4F1E8 · Noir #1A181A · Taupe #C2BCA9
+ *   Georgia (serif display) · Arial (body/UI) · 4px corner radius.
+ * A single fixed light theme for every visitor — no dark-mode variant and no
+ * visitor-facing theme toggle. The values match the "Navy & Cream (default)"
+ * scheme in src/dev/theme-presets.js; the dev-only theme tools preview the
+ * other schemes by overriding these tokens on <html>.
+ */
+:root {
+  /* Force the light theme regardless of the visitor's OS setting, and render
+     native controls (form fields, scrollbars) light to match. */
+  color-scheme: light;
+
+  /* Brand palette (raw) */
+  --brand-primary: #1f2a44;
+  --brand-noir: #1a181a;
+  --brand-taupe: #c2bca9;
+  --brand-parchment: #f2eee2;
+
+  /* Semantic roles: a navy accent on a warm cream ground. */
+  --bg: #f4f1e8; /* warm cream page ground */
+  --surface: #fbf9f2; /* card surface, a touch off the page ground */
+  --surface-raised: #ffffff;
+  --ink: #1a2233; /* near-black with a navy tint */
+  --ink-muted: #55607a; /* tinted secondary text — never neutral gray */
+  --accent: #1f2a44; /* navy */
+  --accent-hover: #2c3a5c; /* lifted navy for hover/active */
+  --accent-ink: #f4f1e8; /* cream text/icons on the accent */
+  --secondary: #c4ccdb; /* muted blue-gray — reads on the chrome bar */
+  --border: #dcd6c8;
+  --rule: #cfc9ba; /* hairline for editorial rules */
+  --danger: #b3261e; /* form validation errors — legible on the light ground */
+
+  /* Chrome = navbar + footer: a SOLID bar of the accent with cream text. */
+  --chrome-bg: var(--accent);
+  --chrome-ink: var(--accent-ink);
+  --chrome-ink-muted: var(--secondary);
+  --chrome-border: rgba(255, 255, 255, 0.16);
+
+  /* Warm-tinted depth (offset + blur — never a flat halo) */
+  --shadow-sm: 0 1px 2px rgba(44, 25, 23, 0.06), 0 3px 10px rgba(44, 25, 23, 0.05);
+  --shadow-md: 0 6px 16px rgba(44, 25, 23, 0.08), 0 18px 40px rgba(44, 25, 23, 0.09);
+
+  /* Browser surfaces */
+  --selection-bg: #d6dce8;
+  --selection-ink: #1a2233;
+
+  /* Typography */
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-sans: Arial, Helvetica, sans-serif;
+  --tracking-display: -0.02em; /* tighten large serif display */
+  --tracking-label: 0.14em; /* open Arial labels/standfirsts */
+
+  /* Shape & rhythm */
+  --radius: 4px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --space-7: 6rem;
+  --space-8: 8.5rem;
+  --measure: 66ch; /* max readable line length */
+  --nav-h: 5.5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* exponential ease-out */
+  --dur-fast: 0.18s;
+  --dur-mid: 0.4s;
+}

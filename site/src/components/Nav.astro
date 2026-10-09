@@ -1,0 +1,325 @@
+---
+import { site } from '../config/site';
+import { serviceLinks } from '../data/services';
+
+interface Props {
+  /** Current path, used to mark the active link. Defaults to the live URL. */
+  currentPath?: string;
+}
+
+const { currentPath = Astro.url.pathname } = Astro.props;
+
+// A top-level nav link is "current" on an exact path match. The home link
+// matches only "/"; others match their own route (deep hashes keep the pathname).
+const isCurrent = (href: string) => href === currentPath;
+---
+
+<nav class="nav" aria-label="Primary">
+  <div class="nav__bar container">
+    <a class="nav__brand" href="/" aria-label={`${site.name} — home`}>
+      <span class="nav__mark" aria-hidden="true">{site.monogram}</span>
+      <span class="nav__word" aria-hidden="true">{site.shortName}</span>
+    </a>
+
+    <button
+      class="nav__toggle"
+      type="button"
+      data-nav-toggle
+      aria-expanded="false"
+      aria-controls="nav-menu"
+    >
+      <span class="visually-hidden">Menu</span>
+      <span class="nav__burger" aria-hidden="true"></span>
+    </button>
+
+    <ul class="nav__menu" id="nav-menu" data-nav-menu data-open="false">
+      {
+        site.nav.map((item) =>
+          item.href === '/services' ? (
+            <li class="nav__item nav__item--has-menu" data-dropdown data-open="false">
+              <div class="nav__group">
+                <a
+                  class="nav__link"
+                  href={item.href}
+                  aria-current={isCurrent(item.href) ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+                <button
+                  class="nav__caret"
+                  type="button"
+                  data-dropdown-toggle
+                  aria-expanded="false"
+                  aria-controls="services-submenu"
+                >
+                  <span class="visually-hidden">Toggle services menu</span>
+                  <svg class="nav__chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2.5 4.5 6 8l3.5-3.5" />
+                  </svg>
+                </button>
+              </div>
+              <ul class="nav__submenu" id="services-submenu" data-dropdown-menu>
+                {serviceLinks.map((svc) => (
+                  <li>
+                    <a class="nav__sublink" href={svc.href}>
+                      {svc.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ) : (
+            <li class="nav__item">
+              <a
+                class="nav__link"
+                href={item.href}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          )
+        )
+      }
+    </ul>
+  </div>
+</nav>
+
+<script>
+  import '../scripts/nav.ts';
+</script>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--chrome-bg);
+    color: var(--chrome-ink);
+    border-bottom: 1px solid var(--chrome-border);
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+  .nav__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--nav-h);
+    gap: var(--space-3);
+  }
+  .nav__brand {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: var(--space-3);
+    color: inherit;
+    text-decoration: none;
+  }
+  /* Text wordmark: a monogram and the firm's short name, in the chrome's ink so
+     it follows whatever scheme is active. A business with a logo swaps an
+     image in here. */
+  .nav__mark {
+    padding-right: var(--space-3);
+    border-right: 1px solid currentColor;
+    font-family: var(--font-serif);
+    font-size: 2.6rem;
+    line-height: 1;
+    letter-spacing: -0.06em;
+  }
+  .nav__word {
+    max-width: 11ch;
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    line-height: 1.15;
+  }
+
+  /* ---- Mobile-first: hamburger + collapsible menu ---- */
+  .nav__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: transparent;
+    border: 1px solid var(--chrome-border);
+    border-radius: var(--radius);
+    color: var(--chrome-ink);
+  }
+  .nav__burger,
+  .nav__burger::before,
+  .nav__burger::after {
+    display: block;
+    width: 1.25rem;
+    height: 2px;
+    background: currentColor;
+    content: '';
+  }
+  .nav__burger {
+    position: relative;
+  }
+  .nav__burger::before {
+    position: absolute;
+    top: -6px;
+  }
+  .nav__burger::after {
+    position: absolute;
+    top: 6px;
+  }
+
+  .nav__menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  /* Collapsed by default on mobile; JS flips data-open to reveal. */
+  .nav__menu[data-open='false'] {
+    display: none;
+  }
+  .nav__menu[data-open='true'] {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--nav-h);
+    display: block;
+    padding: var(--space-2) var(--space-3) var(--space-3);
+    background: var(--chrome-bg);
+    border-bottom: 1px solid var(--chrome-border);
+  }
+  .nav__group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav__link {
+    position: relative;
+    display: block;
+    padding: 0.65rem 0;
+    text-decoration: none;
+    font-weight: 700;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .nav__link:hover {
+    color: var(--chrome-ink);
+    opacity: 0.72;
+  }
+  .nav__link[aria-current='page'] {
+    color: var(--chrome-ink);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1.5px;
+  }
+  .nav__caret {
+    display: inline-flex;
+    align-items: center;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    padding: 0.5rem;
+  }
+  .nav__chevron {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .nav__item--has-menu[data-open='true'] .nav__chevron {
+    transform: rotate(180deg);
+  }
+  .nav__submenu {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 var(--space-2) var(--space-3);
+  }
+  .nav__item--has-menu[data-open='false'] .nav__submenu {
+    display: none;
+  }
+  .nav__sublink {
+    display: block;
+    padding: 0.5rem 0;
+    text-decoration: none;
+    color: var(--ink-muted);
+  }
+
+  /* ---- Desktop: horizontal bar, dropdown panel ---- */
+  @media (min-width: 48rem) {
+    .nav__toggle {
+      display: none;
+    }
+    .nav__menu,
+    .nav__menu[data-open='false'],
+    .nav__menu[data-open='true'] {
+      position: static;
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      padding: 0;
+      border: 0;
+    }
+    .nav__link {
+      padding: 0.25rem 0;
+      text-decoration: none;
+    }
+    /* Animated underline reveal on hover and for the current page. */
+    .nav__link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1.5px;
+      background: var(--chrome-ink);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--dur-fast) var(--ease-out);
+    }
+    .nav__link:hover::after,
+    .nav__link[aria-current='page']::after {
+      transform: scaleX(1);
+    }
+    .nav__link[aria-current='page'] {
+      text-decoration: none;
+    }
+    .nav__item--has-menu {
+      position: relative;
+    }
+    .nav__submenu {
+      position: absolute;
+      top: calc(100% + 0.6rem);
+      left: -0.5rem;
+      min-width: 17rem;
+      padding: var(--space-2);
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+    }
+    /* Invisible bridge across the gap between trigger and panel, so moving the
+       cursor down to the submenu keeps it hovered (no diagonal-gap drop-out). */
+    .nav__submenu::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -0.9rem;
+      height: 0.9rem;
+    }
+    .nav__sublink {
+      padding: 0.5rem 0.6rem;
+      border-radius: var(--radius);
+      transition:
+        background-color var(--dur-fast) var(--ease-out),
+        color var(--dur-fast) var(--ease-out);
+    }
+    .nav__sublink:hover {
+      background: var(--bg);
+      color: var(--accent);
+    }
+    /* Open on hover/focus (desktop) OR when JS marks it open (keyboard/click). */
+    .nav__item--has-menu[data-open='false'] .nav__submenu {
+      display: none;
+    }
+    .nav__item--has-menu:hover .nav__submenu,
+    .nav__item--has-menu:focus-within .nav__submenu,
+    .nav__item--has-menu[data-open='true'] .nav__submenu {
+      display: block;
+    }
+  }
+</style>

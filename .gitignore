@@ -1,0 +1,58 @@
+# ─────────────────────────────────────────────────────────────
+# Advisory site blueprint — repo root .gitignore
+# Repo root is the project parent; the Astro app lives in site/.
+# Build-artifact patterns are unanchored so they also match under site/.
+# ─────────────────────────────────────────────────────────────
+
+# Dependencies
+node_modules/
+
+# Astro build output & generated types
+dist/
+.astro/
+.output/
+
+# Deploy-adapter output (future hosting; harmless while unused)
+.vercel/
+.netlify/
+.wrangler/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & debug
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# OS cruft
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor / IDE
+.idea/
+*.swp
+*~
+
+# Local tool settings (personal, not shared).
+.claude/settings.local.json
+# Claude Code browser-preview config — regenerated locally, not for the repo.
+.claude/launch.json
+
+# Design-hook cache — regenerated per session (session id, paths, edit counts).
+# Ignore the disposable cache only; .impeccable/config.json stays tracked so the
+# sanctioned design-review exceptions travel with the repo. `**/` so it matches
+# under site/ (a mid-path slash alone would anchor the pattern to the repo root).
+**/.impeccable/hook.cache.json
+
+# ── Source material — kept local-only, never committed ──
+# A business's reference inputs (menus, briefs, exports) can sit at the repo
+# root while working, but are not tracked, so nothing leaks if the repo is
+# pushed to a host. Override for one file with `git add -f <file>`.
+/*.pdf
+/*.docx
+/*.zip

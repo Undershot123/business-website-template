@@ -1,0 +1,263 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingTier from '../components/PricingTier.astro';
+import { site } from '../config/site';
+import { services } from '../data/services';
+
+// Scope-only display for now: prices live in the data but are not rendered.
+// Flip this single flag (passed to PricingTier) to reveal prices site-wide.
+const SHOW_PRICES = false;
+---
+
+<BaseLayout
+  title="Services"
+  description={`Bookkeeping, tax, payroll, and advisory services from ${site.name}.`}
+>
+  <section class="section container">
+    <div class="section__head">
+      <h1>What we do</h1>
+      <p class="lead">
+        Every engagement begins with a short conversation about your specific
+        situation. We’ll confirm an exact quote together before any work begins.
+      </p>
+    </div>
+
+    <ul class="svc-grid" role="list">
+      {
+        services.map((s) => (
+          <li>
+            <article class="svc-card">
+              <span class="svc-card__rule" aria-hidden="true" />
+              <h2 class="svc-card__title">{s.title}</h2>
+              <p class="svc-card__blurb">{s.blurb}</p>
+              <button
+                class="btn btn--ghost svc-card__cta"
+                type="button"
+                data-modal={`svc-${s.id}`}
+              >
+                View Details
+              </button>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {
+    services.map((s) => (
+      <dialog id={`svc-${s.id}`} class="svc-modal" aria-labelledby={`svc-${s.id}-title`}>
+        <div class="svc-modal__inner">
+          <div class="svc-modal__head">
+            <h2 id={`svc-${s.id}-title`} class="svc-modal__title">
+              {s.title}
+            </h2>
+            <button class="svc-modal__close" type="button" data-modal-close aria-label="Close details">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6 6 18" />
+              </svg>
+            </button>
+          </div>
+          <p class="svc-modal__blurb">{s.blurb}</p>
+
+          {s.groups.map((g) => (
+            <section class="svc-modal__group">
+              {g.label && <h3 class="svc-modal__grouplabel">{g.label}</h3>}
+              <ul class="svc-modal__tiers" role="list">
+                {g.tiers.map((t) => (
+                  <PricingTier tier={t} showPrice={SHOW_PRICES} />
+                ))}
+              </ul>
+              {g.note && <p class="svc-modal__note">{g.note}</p>}
+            </section>
+          ))}
+
+          <a class="btn btn--primary svc-modal__cta" href="/contact">
+            Get a Custom Quote
+          </a>
+        </div>
+      </dialog>
+    ))
+  }
+</BaseLayout>
+
+<script>
+  // Open the matching dialog; close via the ✕, Escape (native), or backdrop click.
+  document.querySelectorAll<HTMLButtonElement>('[data-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const dlg = document.getElementById(btn.dataset.modal!) as HTMLDialogElement | null;
+      dlg?.showModal();
+    });
+  });
+  document.querySelectorAll<HTMLDialogElement>('dialog.svc-modal').forEach((dlg) => {
+    dlg.querySelector<HTMLButtonElement>('[data-modal-close]')?.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg) dlg.close(); // click on the backdrop
+    });
+    // Clear the hash on close so the same nav link can reopen it.
+    dlg.addEventListener('close', () => {
+      if (location.hash.slice(1) === dlg.id.replace('svc-', '')) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+    });
+  });
+
+  // Deep link: /services#<service-id> (from the nav dropdown) opens that modal.
+  const openFromHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const dlg = document.getElementById(`svc-${id}`) as HTMLDialogElement | null;
+    if (dlg && !dlg.open) dlg.showModal();
+  };
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+</script>
+
+<style>
+  .section__head {
+    max-width: 40rem;
+    margin: 0 auto var(--space-6);
+  }
+
+  /* ---- Summary card grid (equal heights, CTA pinned to the bottom) ---- */
+  .svc-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+  .svc-grid > li {
+    display: flex;
+  }
+  .svc-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    width: 100%;
+    padding: var(--space-4);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition:
+      transform var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+  }
+  .svc-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent);
+  }
+  .svc-card__rule {
+    display: block;
+    width: 2.5rem;
+    height: 2px;
+    background: var(--accent);
+  }
+  .svc-card__title {
+    margin-top: var(--space-1);
+    font-style: normal;
+    font-size: 1.3rem;
+    letter-spacing: normal;
+  }
+  .svc-card__blurb {
+    flex: 1;
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+  .svc-card__cta {
+    align-self: flex-start;
+    margin-top: var(--space-2);
+  }
+
+  @media (min-width: 40rem) {
+    .svc-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .svc-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* ---- Detail modal ---- */
+  .svc-modal {
+    width: min(42rem, 92vw);
+    max-height: 90vh;
+    margin: auto; /* centers in the top layer (global reset zeroes it otherwise) */
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .svc-modal::backdrop {
+    background: rgba(16, 14, 15, 0.6);
+  }
+  .svc-modal__inner {
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: var(--space-5);
+  }
+  .svc-modal__head {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .svc-modal__title {
+    font-style: normal;
+    font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+    letter-spacing: normal;
+  }
+  .svc-modal__close {
+    flex-shrink: 0;
+    display: inline-flex;
+    padding: var(--space-1);
+    background: transparent;
+    border: 0;
+    color: var(--ink-muted);
+    border-radius: var(--radius);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .svc-modal__close:hover {
+    color: var(--accent);
+  }
+  .svc-modal__blurb {
+    margin-top: var(--space-2);
+    color: var(--ink-muted);
+  }
+  .svc-modal__group {
+    margin-top: var(--space-4);
+  }
+  .svc-modal__grouplabel {
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: var(--space-1);
+  }
+  .svc-modal__tiers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .svc-modal__note {
+    margin-top: var(--space-2);
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--ink-muted);
+  }
+  .svc-modal__cta {
+    margin-top: var(--space-5);
+  }
+</style>

@@ -1,0 +1,202 @@
+---
+import { site } from '../config/site';
+
+const { contact } = site;
+const { form } = contact;
+
+// The submit hint reflects the active delivery mode so the UX is honest about
+// what "Send" does. mailto opens the visitor's mail app; web3forms sends in-page.
+const submitHint =
+  form.mode === 'mailto'
+    ? 'Submitting opens your email app with these details ready to send.'
+    : 'We’ll reply to the email address you provide.';
+---
+
+<form
+  class="form"
+  data-contact-form
+  novalidate
+  method="post"
+  action={`mailto:${contact.email}`}
+  enctype="text/plain"
+  data-mode={form.mode}
+  data-email={contact.email}
+  data-subject={form.subject}
+  data-access-key={form.web3formsAccessKey}
+>
+  <div class="field">
+    <label class="field__label" for="cf-name">Name</label>
+    <input
+      class="field__control"
+      id="cf-name"
+      name="name"
+      type="text"
+      required
+      aria-required="true"
+      autocomplete="name"
+      aria-describedby="err-name"
+    />
+    <span class="field__error" id="err-name" role="alert"></span>
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="cf-email">Email</label>
+    <input
+      class="field__control"
+      id="cf-email"
+      name="email"
+      type="email"
+      required
+      aria-required="true"
+      autocomplete="email"
+      inputmode="email"
+      aria-describedby="err-email"
+    />
+    <span class="field__error" id="err-email" role="alert"></span>
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="cf-phone">
+      Phone <span class="field__optional">(optional)</span>
+    </label>
+    <input
+      class="field__control"
+      id="cf-phone"
+      name="phone"
+      type="tel"
+      autocomplete="tel"
+      inputmode="tel"
+      aria-describedby="err-phone"
+    />
+    <span class="field__error" id="err-phone" role="alert"></span>
+  </div>
+
+  <div class="field field--message">
+    <label class="field__label" for="cf-message">Message</label>
+    <textarea
+      class="field__control"
+      id="cf-message"
+      name="message"
+      rows="5"
+      required
+      aria-required="true"
+      placeholder="A sentence or two about what you need help with."
+      aria-describedby="cf-message-hint err-message"></textarea>
+    <span class="field__hint" id="cf-message-hint">So we know what it’s about.</span>
+    <span class="field__error" id="err-message" role="alert"></span>
+  </div>
+
+  {/* Honeypot: off-screen and hidden from assistive tech — only bots fill it. */}
+  <div class="field--hp" aria-hidden="true">
+    <label for="cf-company">Company</label>
+    <input id="cf-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="form__foot">
+    <button class="btn btn--primary" type="submit">Send message</button>
+    <p class="form__hint">{submitHint}</p>
+  </div>
+
+  <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  import '../scripts/contact-form.ts';
+</script>
+
+<style>
+  /* --form-max / --field-font / --field-pad are tunable per placement (a wider
+     column, larger inputs); defaults reproduce the standalone look unchanged. */
+  .form {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--form-max, var(--measure));
+    margin-top: var(--space-5);
+  }
+  .field {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .field__label {
+    font-size: var(--field-label-font, 0.9rem);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .field__optional {
+    font-weight: 400;
+    color: var(--ink-muted);
+  }
+  .field__control {
+    width: 100%;
+    padding: var(--field-pad, 0.7rem 0.85rem);
+    font-family: var(--font-sans);
+    font-size: var(--field-font, 1rem);
+    color: var(--ink);
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
+  }
+  textarea.field__control {
+    resize: vertical;
+    min-height: 8rem;
+  }
+  .field__control::placeholder {
+    color: var(--ink-muted);
+  }
+  /* Accent the border on focus; the global :focus-visible ring still applies. */
+  .field__control:focus {
+    border-color: var(--accent);
+  }
+  .field__control[aria-invalid='true'] {
+    border-color: var(--danger);
+  }
+  .field__hint {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+  .field__error {
+    font-size: 0.82rem;
+    color: var(--danger);
+  }
+  /* No error → take up no space (avoids a gap under every field). */
+  .field__error:empty {
+    display: none;
+  }
+  /* Honeypot: visually removed, unreachable by keyboard, still submitted. */
+  .field--hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .form__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+  .form__hint {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    max-width: 40ch;
+  }
+  .form__status {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+  .form__status[data-tone='error'] {
+    color: var(--danger);
+  }
+  .form__status[data-tone='success'] {
+    color: var(--accent);
+  }
+  .form__status:empty {
+    display: none;
+  }
+</style>

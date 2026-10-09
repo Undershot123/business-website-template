@@ -1,0 +1,188 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+import { home } from '../data/home';
+---
+
+<BaseLayout
+  title="Home"
+  description={`${site.name} — ${site.tagline} Bookkeeping, tax, payroll, and advisory serving ${site.regions.join(', ')}.`}
+>
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="hero__wash" aria-hidden="true"></div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+
+    <div class="hero__inner container">
+      <h1 class="hero__title rise">{site.tagline}</h1>
+      <p class="hero__lead rise">
+        Bookkeeping, tax, and payroll handled for you, so you can get on with
+        running the business.
+      </p>
+      <div class="hero__actions rise">
+        <a class="btn btn--primary" href="/services">Explore Services</a>
+        <a
+          class="btn btn--ghost hero__ghost"
+          href={site.contact.bookingUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >Book a Discovery Call</a>
+      </div>
+      <p class="hero__meta meta rise">{site.regions.join('  ·  ')}</p>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="section__head">
+      <h2>{home.whyUsHeading}</h2>
+    </div>
+
+    <ul class="why" role="list">
+      {
+        home.whyUs.map((point) => (
+          <li class="why__item">
+            <h3 class="why__title">{point.title}</h3>
+            <p class="why__body">{point.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: min(86vh, 46rem);
+    overflow: hidden;
+    color: var(--brand-parchment);
+  }
+  /* Duotone: a gray backdrop + brand-color multiply wash, then a directional
+     scrim that darkens the text side for legibility. The backdrop is a CSS
+     placeholder: the blueprint ships no photo. A business swaps in an <Image>
+     of its own (grayscale it with a filter); the wash and scrim are tuned for
+     one. */
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.22) 0 2px, transparent 2px 5rem),
+      linear-gradient(160deg, #f0f0f0, #8a8a8a);
+    z-index: 0;
+  }
+  .hero__wash {
+    position: absolute;
+    inset: 0;
+    background: var(--brand-primary);
+    mix-blend-mode: multiply;
+    opacity: 0.7;
+    z-index: 1;
+  }
+  .hero__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      rgba(16, 14, 15, 0.85) 0%,
+      rgba(16, 14, 15, 0.5) 48%,
+      rgba(44, 25, 23, 0.2) 100%
+    );
+    z-index: 2;
+  }
+  .hero__inner {
+    position: relative;
+    z-index: 3;
+    padding-block: var(--space-7);
+    max-width: 48rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .hero__title {
+    color: var(--brand-parchment);
+    max-width: 20ch;
+    margin-inline: auto;
+  }
+  .hero__lead {
+    color: #efe9db;
+    margin: var(--space-4) auto 0;
+    font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+    max-width: 44ch;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+  /* Ghost button sits on a dark photo, so it needs light borders/text. */
+  .hero__ghost {
+    color: var(--brand-parchment);
+    border-color: rgba(242, 238, 226, 0.55);
+  }
+  .hero__ghost:hover {
+    background: var(--brand-parchment);
+    color: var(--brand-primary);
+    border-color: var(--brand-parchment);
+  }
+  .hero__meta {
+    margin-top: var(--space-5);
+    margin-inline: auto;
+    color: var(--brand-taupe);
+  }
+
+  /* Staggered entrance — one authored moment, on the hero only. */
+  .hero__lead.rise {
+    animation-delay: 0.08s;
+  }
+  .hero__actions.rise {
+    animation-delay: 0.16s;
+  }
+  .hero__meta.rise {
+    animation-delay: 0.24s;
+  }
+
+  .section__head {
+    display: grid;
+    gap: var(--space-3);
+    /* Wide enough to keep the heading on one line on desktop; it still wraps
+       on small mobile where it can't fit. */
+    max-width: none;
+    margin-bottom: var(--space-6);
+  }
+
+  /* "Why us" value points — editorial columns with accent top-rules, not cards. */
+  .why {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  .why__item {
+    padding-top: var(--space-3);
+    border-top: 2px solid var(--accent);
+  }
+  .why__title {
+    font-size: 1.2rem;
+  }
+  .why__body {
+    margin-top: var(--space-2);
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+  @media (min-width: 40rem) {
+    .why {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-5);
+    }
+  }
+  @media (min-width: 64rem) {
+    .why {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

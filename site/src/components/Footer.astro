@@ -1,0 +1,116 @@
+---
+import { site } from '../config/site';
+import SocialLinks from './SocialLinks.astro';
+import LegalModals from './LegalModals.astro';
+
+interface Props {
+  /** Copyright year; defaults to the build year. */
+  year?: number;
+}
+
+const { year = new Date().getFullYear() } = Astro.props;
+const regions = site.regions.join('  ·  ');
+---
+
+<footer class="footer">
+  <div class="footer__inner container">
+    <div class="footer__brand">
+      <p class="footer__name">{site.name}</p>
+      <p class="footer__tagline">{site.tagline}</p>
+      <p class="footer__regions">{regions}</p>
+    </div>
+
+    <div class="footer__connect">
+      <address class="footer__contact">
+        <a href={`tel:${site.contact.phoneHref}`}>{site.contact.phone}</a>
+        <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+      </address>
+      <SocialLinks variant="compact" />
+    </div>
+  </div>
+
+  <div class="footer__legal container">
+    <LegalModals />
+    <p class="footer__copyright">© {year} {site.name}. All rights reserved.</p>
+    <p class="footer__copyright">{site.sampleNotice}</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: var(--space-7);
+    background: var(--chrome-bg);
+    color: var(--chrome-ink);
+    border-top: 1px solid var(--chrome-border);
+    padding-block: var(--space-6) var(--space-4);
+  }
+  .footer__inner {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .footer__name {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.35rem;
+  }
+  .footer__tagline,
+  .footer__regions {
+    color: var(--chrome-ink-muted);
+    font-size: 0.95rem;
+  }
+  .footer__connect {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .footer__contact {
+    display: grid;
+    gap: var(--space-1);
+    font-style: normal;
+  }
+  .footer__contact a {
+    color: var(--chrome-ink);
+    text-decoration: none;
+    font-weight: 700;
+    width: fit-content;
+    font-variant-numeric: tabular-nums;
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+  .footer__contact a:hover {
+    opacity: 0.72;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+  .footer__legal {
+    margin-top: var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--chrome-border);
+    color: var(--chrome-ink-muted);
+    font-size: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .footer__copyright {
+    color: var(--chrome-ink-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .footer__inner {
+      grid-template-columns: 1fr auto;
+      align-items: start;
+    }
+    .footer__connect {
+      justify-items: end;
+    }
+    .footer__contact {
+      text-align: right;
+      justify-items: end;
+    }
+    .footer__legal {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+  }
+</style>

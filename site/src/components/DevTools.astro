@@ -1,0 +1,26 @@
+---
+// Dev-only UI theming tools. BaseLayout renders this ONLY under
+// import.meta.env.DEV, so it never reaches the production/client build.
+// The panel injects its own DOM; there is no visible server markup here.
+---
+
+<script>
+  import { initThemeTools } from '../dev/theme-tools.js';
+  import { themePresets } from '../dev/theme-presets.js';
+
+  // Load the web fonts (dev-only) so the font switcher can preview them.
+  const families = [...themePresets.fonts.display, ...themePresets.fonts.body]
+    .filter((f) => f.web)
+    .map((f) => f.web);
+  if (families.length) {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href =
+      'https://fonts.googleapis.com/css2?' +
+      [...new Set(families)].map((f) => 'family=' + f).join('&') +
+      '&display=swap';
+    document.head.appendChild(link);
+  }
+
+  initThemeTools(themePresets);
+</script>

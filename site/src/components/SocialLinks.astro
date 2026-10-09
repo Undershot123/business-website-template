@@ -1,0 +1,134 @@
+---
+import { site } from '../config/site';
+
+interface Props {
+  /** 'labeled' = icon + name (Contact); 'compact' = icon only (footer). */
+  variant?: 'labeled' | 'compact';
+}
+const { variant = 'compact' } = Astro.props;
+
+// Authored inline-SVG brand marks (no font icons, no emoji). Instagram is the
+// prototype's stroke mark; Facebook and Twitter are filled glyphs. Each carries
+// its own fill/stroke so the set renders correctly at one size/color.
+const ICONS: Record<string, string> = {
+  instagram: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg>`,
+  facebook: `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M13 21v-7h2.35l.4-3H13V9.06c0-.87.3-1.46 1.56-1.46H16V4.93c-.5-.07-1.28-.14-2.06-.14-2.04 0-3.44 1.24-3.44 3.53V11H8.2v3h2.3v7z"/></svg>`,
+  twitter: `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M22 5.9c-.7.31-1.5.52-2.3.62a4 4 0 0 0 1.75-2.2c-.77.45-1.62.78-2.53.96a3.99 3.99 0 0 0-6.79 3.63A11.32 11.32 0 0 1 3.9 4.75a3.98 3.98 0 0 0 1.24 5.31c-.65-.02-1.26-.2-1.8-.5v.05a3.99 3.99 0 0 0 3.2 3.9c-.6.17-1.23.2-1.85.07a3.99 3.99 0 0 0 3.72 2.77A8 8 0 0 1 2 18.06a11.29 11.29 0 0 0 6.1 1.79c7.34 0 11.35-6.08 11.35-11.35l-.01-.52A8.1 8.1 0 0 0 22 5.9z"/></svg>`,
+};
+
+const items = site.social.map((s) => ({ ...s, icon: ICONS[s.platform] ?? '' }));
+---
+
+<ul class={`social social--${variant}`} role="list">
+  {
+    items.map((s) =>
+      s.url ? (
+        <li>
+          <a
+            class="social__link"
+            href={s.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${site.name} on ${s.label} (opens in a new tab)`}
+          >
+            <span class="social__icon" set:html={s.icon} />
+            {variant === 'labeled' && (
+              <span class="social__text">
+                <span class="social__label">{s.label}</span>
+                {s.handle && <span class="social__handle">{s.handle}</span>}
+              </span>
+            )}
+          </a>
+        </li>
+      ) : (
+        <li>
+          {/* Honest placeholder: renders but does not link, clearly labeled. */}
+          <span class="social__link social__link--placeholder" aria-label={`${s.label} — coming soon`}>
+            <span class="social__icon" set:html={s.icon} />
+            {variant === 'labeled' && (
+              <span class="social__text">
+                <span class="social__label">{s.label}</span>
+                <span class="social__handle">Coming soon</span>
+              </span>
+            )}
+          </span>
+        </li>
+      )
+    )
+  }
+</ul>
+
+<style>
+  .social {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: var(--space-2);
+  }
+  .social__link {
+    display: inline-flex;
+    align-items: center;
+    color: var(--ink-muted);
+    text-decoration: none;
+    border-radius: var(--radius);
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
+  }
+  .social__icon {
+    display: inline-flex;
+  }
+  a.social__link:hover {
+    color: var(--accent);
+  }
+  .social__link--placeholder {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  /* Compact (footer): icon-only, tap-target padding */
+  .social--compact .social__link {
+    padding: 0.4rem;
+    color: inherit; /* inherit the footer chrome color (light on a colored bar) */
+  }
+  .social--compact a.social__link:hover {
+    opacity: 0.72;
+    transform: translateY(-1px);
+  }
+
+  /* Labeled (Contact): a full-width vertical stack of cards, matching the
+     Call/Email method cards they sit beside. */
+  .social--labeled {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+  .social--labeled .social__link {
+    display: flex; /* fill the column width */
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .social--labeled a.social__link:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+  .social__text {
+    display: grid;
+    line-height: 1.2;
+    text-align: left;
+  }
+  .social__label {
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--ink);
+  }
+  .social__handle {
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+  }
+</style>

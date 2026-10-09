@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="That page couldn’t be found. Head back home or explore our services."
+>
+  <section class="section container notfound">
+    <p class="notfound__code" aria-hidden="true">404</p>
+    <h1>We couldn’t find that page.</h1>
+    <p class="lead">
+      The page you’re looking for doesn’t exist or may have moved. Let’s get you
+      back on track.
+    </p>
+
+    <ul class="notfound__links" role="list">
+      <li><a class="btn btn--primary" href="/">Back to Home</a></li>
+      <li><a class="btn btn--ghost" href="/services">Explore Services</a></li>
+      <li><a class="btn btn--ghost" href="/contact">Contact Us</a></li>
+    </ul>
+
+    <p class="notfound__contact">
+      Prefer to talk to someone? Call
+      <a href={`tel:${site.contact.phoneHref}`}>{site.contact.phone}</a>.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    max-width: 44rem;
+  }
+  .notfound__code {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(4rem, 14vw, 8rem);
+    line-height: 0.9;
+    letter-spacing: var(--tracking-display);
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+  }
+  .notfound h1 {
+    margin-top: var(--space-3);
+  }
+  .notfound .lead {
+    margin-top: var(--space-3);
+  }
+  .notfound__links {
+    list-style: none;
+    margin: var(--space-5) 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .notfound__contact {
+    margin-top: var(--space-4);
+    color: var(--ink-muted);
+  }
+  .notfound__contact a {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .notfound__contact a:hover {
+    text-decoration: underline;
+  }
+</style>

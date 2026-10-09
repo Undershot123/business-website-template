@@ -1,0 +1,72 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config/site';
+
+// Dev-only theming tools, imported dynamically so the whole thing (and its
+// web-font loading) is tree-shaken out of the production build.
+const DevTools = import.meta.env.DEV
+  ? (await import('../components/DevTools.astro')).default
+  : null;
+
+interface Props {
+  /** Page-specific <title>; the site name is appended automatically. */
+  title: string;
+  /** Meta description for this page. Falls back to the site SEO default. */
+  description?: string;
+  /** OpenGraph type; 'website' for most pages, 'article' for posts. */
+  ogType?: 'website' | 'article';
+}
+
+const { title, description = site.seo.defaultDescription, ogType = 'website' } = Astro.props;
+const fullTitle = `${title} · ${site.shortName}`;
+
+// Absolute URLs need the production domain. `Astro.site` comes from the `site`
+// option in astro.config, which is intentionally unset until the domain is
+// finalized (go-live gate). So we EMIT canonical/og:url/og:image only once that
+// is configured — no fabricated domain — and they light up automatically then.
+const canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const ogImageURL =
+  Astro.site && site.seo.ogImagePath ? new URL(site.seo.ogImagePath, Astro.site) : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={site.seo.themeColor} />
+    {canonicalURL && <link rel="canonical" href={canonicalURL} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    {/* OpenGraph — link previews on Slack, iMessage, LinkedIn, Facebook, etc. */}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {canonicalURL && <meta property="og:url" content={canonicalURL} />}
+    {ogImageURL && <meta property="og:image" content={ogImageURL} />}
+
+    {/* Twitter/X card */}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    {ogImageURL && <meta name="twitter:image" content={ogImageURL} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header>
+      <Nav />
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    {/* Dev-only theming tools — excluded from the production build. */}
+    {DevTools && <DevTools />}
+  </body>
+</html>

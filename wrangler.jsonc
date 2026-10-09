@@ -1,0 +1,14 @@
+{
+  "name": "advisory-site-blueprint",
+  "compatibility_date": "2026-10-01",
+  // Assets-only Worker: no `main`, so every request is served straight from site/dist.
+  "assets": {
+    "directory": "./site/dist",
+    // Astro emits /about/index.html, so page URLs carry a trailing slash.
+    "html_handling": "auto-trailing-slash",
+    // Unknown paths get site/dist/404.html with a real 404 status.
+    "not_found_handling": "404-page"
+  },
+  // Required by `wrangler preview` (pull-request previews), even when empty.
+  "previews": {}
+}

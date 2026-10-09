@@ -1,0 +1,227 @@
+---
+import type { Service } from '../types';
+import PricingTier from './PricingTier.astro';
+
+interface Props {
+  service: Service;
+  /**
+   * false (default): compact summary card — title, blurb, link into detail.
+   *   Used for the Home grid and any service index.
+   * true: full detail — grouped tiers + a single quote CTA. Used on /services.
+   * One component, two presentations, driven entirely by props.
+   */
+  detailed?: boolean;
+  /** Passed through to each PricingTier; see that component's `showPrice`. */
+  showPrice?: boolean;
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const {
+  service,
+  detailed = false,
+  showPrice = false,
+  ctaLabel = 'Get a Custom Quote',
+  ctaHref = '/contact',
+} = Astro.props;
+---
+
+{
+  detailed ? (
+    <article class="svc" id={service.id}>
+      <span class="svc__rule" aria-hidden="true" />
+      <header class="svc__head">
+        <h2 class="svc__title">{service.title}</h2>
+        <p class="svc__blurb">{service.blurb}</p>
+      </header>
+
+      {service.groups.map((group) => (
+        <section class="svc__group">
+          {group.label && <h3 class="svc__group-label">{group.label}</h3>}
+          <ul class="svc__tiers" role="list">
+            {group.tiers.map((tier) => (
+              <PricingTier tier={tier} showPrice={showPrice} />
+            ))}
+          </ul>
+          {group.note && <p class="svc__group-note">{group.note}</p>}
+        </section>
+      ))}
+
+      <a class="btn btn--primary svc__cta" href={ctaHref}>
+        {ctaLabel}
+        <span class="visually-hidden"> — {service.title}</span>
+      </a>
+    </article>
+  ) : (
+    <article class="card">
+      <span class="card__rule" aria-hidden="true" />
+      <h3 class="card__title">{service.title}</h3>
+      <p class="card__blurb">{service.blurb}</p>
+      <a class="card__link" href={`/services#${service.id}`}>
+        <span>View {service.title}</span>
+        <svg
+          class="card__arrow"
+          viewBox="0 0 16 16"
+          width="16"
+          height="16"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" />
+        </svg>
+      </a>
+    </article>
+  )
+}
+
+<style>
+  /* ---- Compact summary card (editorial: hairline top-rule, stretched link) ---- */
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    width: 100%;
+    padding: var(--space-4);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition:
+      transform var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+  }
+  .card__rule {
+    display: block;
+    width: 3.5rem;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0.64);
+    transform-origin: left;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .card__title {
+    margin-top: var(--space-1);
+    font-size: 1.3rem;
+  }
+  .card__blurb {
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+    flex: 1;
+  }
+  .card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-1);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    width: fit-content;
+  }
+  .card__arrow {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  /* Stretched link: the whole card is the click target, one link for a11y. */
+  .card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent);
+  }
+  .card:hover .card__rule {
+    transform: scaleX(1);
+  }
+  .card:hover .card__arrow {
+    transform: translateX(3px);
+  }
+
+  /* ---- Full detail block (menu typesetting) ---- */
+  .svc {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: var(--space-5) var(--space-4) var(--space-4);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    scroll-margin-top: calc(var(--nav-h) + var(--space-3));
+  }
+  .svc__rule {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3rem;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 0 0 var(--radius) 0;
+  }
+  .svc__title {
+    /* h2 for correct outline under the page H1; kept upright (not the italic
+       display voice) so it still reads as a menu-section title. */
+    font-style: normal;
+    font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+    letter-spacing: normal;
+  }
+  .svc__blurb {
+    margin-top: var(--space-2);
+    color: var(--ink-muted);
+  }
+  .svc__group {
+    margin-top: var(--space-4);
+  }
+  .svc__group-label {
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: var(--space-1);
+  }
+  .svc__tiers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .svc__group-note {
+    margin-top: var(--space-2);
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--ink-muted);
+  }
+  .svc__cta {
+    /* Pin the CTA to the card bottom so every card's CTA aligns and the
+       equal-height cards keep clean, even borders. align-self stops the button
+       stretching full-width in the flex column. */
+    margin-top: auto;
+    align-self: flex-start;
+  }
+  /* Guarantee breathing room above the CTA even on the tallest card. */
+  .svc__group:last-of-type {
+    margin-bottom: var(--space-5);
+  }
+
+  @media (min-width: 48rem) {
+    .card {
+      padding: var(--space-5);
+    }
+    .svc {
+      padding: var(--space-6) var(--space-5) var(--space-5);
+    }
+  }
+</style>

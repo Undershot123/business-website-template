@@ -1,0 +1,78 @@
+---
+import type { PricingTierData } from '../types';
+
+interface Props {
+  tier: PricingTierData;
+  /**
+   * When false (default), the dollar figure is not rendered — the tier shows
+   * name + scope only, matching the current "scope-only, quote on request"
+   * decision. Flip to true to reveal prices site-wide; the values already
+   * live in the data, so this is the only change needed.
+   */
+  showPrice?: boolean;
+}
+
+const { tier, showPrice = false } = Astro.props;
+---
+
+<li class="tier">
+  <div class="tier__head">
+    <p class="tier__name">{tier.name}</p>
+    {
+      showPrice && tier.price && (
+        <p class="tier__price">
+          {tier.price}
+          {tier.unit && <span class="tier__unit"> / {tier.unit}</span>}
+        </p>
+      )
+    }
+  </div>
+  {tier.scope && <p class="tier__scope">{tier.scope}</p>}
+  {tier.note && <p class="tier__note">{tier.note}</p>}
+</li>
+
+<style>
+  .tier {
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--rule);
+  }
+  .tier:first-child {
+    border-top: 0;
+    padding-top: var(--space-2);
+  }
+  .tier__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-3);
+  }
+  .tier__name {
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .tier__price {
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .tier__unit {
+    font-weight: 400;
+    color: var(--ink-muted);
+  }
+  .tier__scope {
+    margin-top: var(--space-1);
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+  .tier__note {
+    margin-top: var(--space-1);
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+    font-style: italic;
+  }
+</style>

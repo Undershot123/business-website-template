@@ -1,0 +1,4 @@
+# robots.txt — the blueprint is a demo of a made-up firm, so crawlers are asked
+# to stay out. A real business replaces this with "Allow: /" and its sitemap URL.
+User-agent: *
+Disallow: /
